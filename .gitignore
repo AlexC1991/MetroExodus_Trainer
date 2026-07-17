@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Local dev / archive (not part of the release)
+_archive/
+dist/
+metro_trainer_tk_backup.py
+
+# Runtime-generated user config (keep the shipped defaults, ignore local overwrites)
+trainer_hotkeys.json
+
+# Trainer scratch / test output
+_*.txt
+*.log
