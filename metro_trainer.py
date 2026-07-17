@@ -811,7 +811,7 @@ class Trainer(QMainWindow):
             self.resize(330, 720)
             self._build_overlay()
         else:
-            self.setMinimumSize(1040, 780)
+            self.setMinimumSize(1040, 560)   # panels scroll, so it fits smaller screens too
             self.resize(1180, 940)
             self._build()
         self.setStyleSheet(self._qss())
@@ -1069,9 +1069,9 @@ class Trainer(QMainWindow):
     def _panel(self, caption):
         p = QFrame()
         p.setObjectName("panel")
-        lay = QVBoxLayout(p)
-        lay.setContentsMargins(18, 16, 18, 16)
-        lay.setSpacing(0)
+        outer = QVBoxLayout(p)
+        outer.setContentsMargins(18, 16, 18, 16)
+        outer.setSpacing(0)
         head = QHBoxLayout()
         head.setSpacing(7)
         head.addWidget(Diamond(TEAL, 7))
@@ -1080,7 +1080,19 @@ class Trainer(QMainWindow):
         head.addWidget(cap)
         head.addStretch(1)
         hw = QWidget(); hw.setLayout(head)
-        lay.addWidget(hw)
+        outer.addWidget(hw)
+        # scrollable content so nothing is ever clipped when the window is short
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll.setStyleSheet("QScrollArea{background:transparent;} QScrollArea>QWidget>QWidget{background:transparent;}")
+        content = QWidget(); content.setStyleSheet("background:transparent;")
+        lay = QVBoxLayout(content)
+        lay.setContentsMargins(0, 8, 6, 0)
+        lay.setSpacing(0)
+        scroll.setWidget(content)
+        outer.addWidget(scroll, 1)
         return p, lay
 
     def _subhead(self, text):
